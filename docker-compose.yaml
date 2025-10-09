@@ -1,0 +1,13 @@
+services:
+  php-cli:
+    build:
+      context: ./docker/php-cli
+    environment:
+      PHP_IDE_CONFIG: "serverName=php-sgr-example.lan"
+      APP_DEBUG: 0
+      OPEN_AI_API_KEY: ${OPEN_AI_API_KEY}
+      OPEN_AI_API_URL: ${OPEN_AI_API_URL}
+    volumes:
+      - .:/var/www/html
+      - ./var/logs:/var/logs
+    working_dir: /var/www/html

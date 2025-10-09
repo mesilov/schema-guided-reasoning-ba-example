@@ -1,0 +1,66 @@
+{
+  "name": "mesilov/schema-guided-reasoning-ba-example",
+  "description": "PHP implementation schema guided reasoning example by Rinat Abdullin",
+  "keywords": [
+    "LLM",
+    "AI",
+    "SGR"
+  ],
+  "type": "library",
+  "homepage": "https://github.com/mesilov/schema-guided-reasoning-ba-example",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Rinat Abdullin",
+      "homepage": "https://github.com/abdullin"
+    },
+    {
+      "name": "Mesilov Maksim",
+      "homepage": "https://github.com/mesilov/"
+    }
+  ],
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "ergebnis/composer-normalize": true,
+      "php-http/discovery": true
+    }
+  },
+  "require": {
+    "php": "8.4.*",
+    "ext-curl": "*",
+    "ext-json": "*",
+    "ext-readline": "*",
+    "fig/http-message-util": "^1",
+    "openai-php/client": "0.17.*",
+    "psr/log": "^2 || ^3",
+    "symfony/console": "^7",
+    "symfony/dotenv": "^7",
+    "symfony/http-client": "^7.3",
+    "spiral/json-schema-generator": "2.1.*"
+  },
+  "require-dev": {
+    "ergebnis/composer-normalize": "^2",
+    "friendsofphp/php-cs-fixer": "^3",
+    "lendable/composer-license-checker": "^1",
+    "monolog/monolog": "^3",
+    "nyholm/psr7": "^1.8",
+    "phpstan/phpstan": "1.11.7",
+    "phpunit/phpunit": "^10 || ^11|| ^12",
+    "rector/rector": "^1",
+    "roave/security-advisories": "dev-master",
+    "symfony/debug-bundle": "^6 || ^7",
+    "symfony/var-dumper": "^6 || ^7"
+  },
+  "autoload": {
+    "psr-4": {
+      "SGR\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "SGR\\": "tests"
+    }
+  }
+}
