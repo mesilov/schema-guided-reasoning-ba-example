@@ -214,6 +214,7 @@ EOT;
             ];
             // cap the number of reasoning cycles per task
             for ($i = 0; $i < self::REASONING_CYCLE_LIMIT; $i++) {
+                $this->logger->debug('reasoningCycle.start', ['step' => $i, 'db' => $this->db]);
                 $output->writeln(sprintf('🧠 planning reasoning step_%s...', $i));
                 $this->logger->debug('llm.request', ['step' => $i, 'log' => $log]);
                 $resp = $this->client->chat()->create([
@@ -227,8 +228,6 @@ EOT;
                 ]);
                 $json = json_decode($resp->choices[0]->message->content ?? '', true, 512, JSON_THROW_ON_ERROR);
                 $this->logger->debug('llm.response', ['step' => $i, 'json' => $json]);
-
-                //   var_dump($json);
 
                 // Completion report
                 if (is_array($json['function']) && ($json['function']['tool'] ?? null) === 'report_completion') {
@@ -246,6 +245,7 @@ EOT;
 
                 // call tool
                 $result = $this->processCommand($json['function'] ?? []);
+                $this->logger->debug('tool.response', ['step' => $i, 'json' => $result]);
                 $output->writeln(sprintf('      🛠️ Tool call result: %s', $this->serialize($result)));
                 $log[] = [
                     'role' => 'assistant',
@@ -256,6 +256,7 @@ EOT;
                     'content' => json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)
                 ];
                 $output->writeln(sprintf('reasoning step_%s finished!', $i) . PHP_EOL);
+                $this->logger->debug('reasoningCycle.finish', ['step' => $i, 'db' => $this->db]);
             }
             $output->writeln(PHP_EOL . '💾 assistant internal state');
             $this->printDatabase($output);
