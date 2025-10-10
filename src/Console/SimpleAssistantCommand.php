@@ -256,11 +256,10 @@ EOT;
                     'role' => 'user',
                     'content' => json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)
                 ];
-                $output->writeln(PHP_EOL . '💾 assistant internal state');
-                $this->printDatabase($output);
                 $output->writeln(sprintf('reasoning step_%s finished!', $i) . PHP_EOL);
             }
-
+            $output->writeln(PHP_EOL . '💾 assistant internal state');
+            $this->printDatabase($output);
             $output->writeln('---------------------------------------');
 
             $output->write('Press Enter to process next task...');
