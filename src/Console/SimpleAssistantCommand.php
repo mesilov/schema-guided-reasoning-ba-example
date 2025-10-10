@@ -145,9 +145,8 @@ class SimpleAssistantCommand extends Command
         # email address for invoices - finance@x.com
         "elon@x.com wants 2x of what sama@openai.com got. Send invoice",
 
-//        "redo last elon@x.com invoice: use 3x discount of sama@openai.com",
-//        "Add rule for skynet@y.com - politely reject all requests to buy SKU-3",
-//        "elon@x.com and skynet@y.com wrote emails asking to buy 'Building AGI - online exercises', handle that",
+        "Add rule for skynet@y.com - politely reject all requests to buy SKU-3",
+        "elon@x.com and skynet@y.com wrote emails asking to buy 'Building AGI - online exercises', handle that",
     ];
     private string $systemPrompt = <<<EOT
 You are a business assistant helping with customer interactions.
