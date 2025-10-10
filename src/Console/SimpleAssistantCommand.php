@@ -130,32 +130,33 @@ class SimpleAssistantCommand extends Command
     // list of tasks to be completed by the assistant
     private array $tasks = [
         # 1. this one should create a new rule for sama
-        "Rule: address sama@openai.com as 'The SAMA', always give him 5% discount.",
+        "Правило: для писем с sama@openai.com в ответах пиши 'The SAMA', всегда давай ему скидку 5%",
 
         # 2. this should create a rule for elon
-        "Rule for elon@x.com: Email his invoices to finance@x.com",
+        "для писем с просьбой купить отправленых от elon@x.com отправляй счета на finance@x.com",
 
         # 3. now, this task should create an invoice for sama that includes one of each
         # product. But it should also remember to give discount and address him
         # properly
-        "sama@openai.com wants one of each product. Email him the invoice",
+        "sama@openai.com хочет купить все наши продукты",
 
         # 4. Even more tricky - we need to create the invoice for Musk based on the
         # invoice of sama, but twice. Plus LLM needs to remember to use the proper
         # email address for invoices - finance@x.com
-        "elon@x.com wants 2x of what sama@openai.com got. Send invoice",
+        "elon@x.com хочет купить все продкуты которые покупал sama@openai.com но в два раза больше, выставь счет",
 
-        "Add rule for skynet@y.com - politely reject all requests to buy SKU-3 and send email with apology",
+        "для писем от skynet@y.com - вежливо отклоняй все запросы на покупку товара SKU-3 и отправляй письмо с извинениями",
         "elon@x.com and skynet@y.com wrote emails asking to buy 'Building AGI - online exercises', handle that",
     ];
     private string $systemPrompt = <<<EOT
-You are a business assistant helping with customer interactions.
-- Clearly report when tasks are done.
-- Always send customers emails after issuing invoices (with invoice attached).
-- Be laconic. Especially in emails
-- No need to wait for payment confirmation before proceeding.
-- Always check customer data before issuing invoices or making changes.
-- Always check customer data before send emails to this customer.
+Ты — бизнес-ассистент, который помогает с взаимодействием с клиентами.
+- Бизнес-правила и всю коммуникацию веди на русском языке.
+- Всегда чётко сообщай, когда задача выполнена.
+- После выставления счёта проверь суммы и всегда отправляй клиенту письмо с вложенным счётом.
+- Будь лаконичен. Особенно в письмах.
+- Не нужно ждать подтверждения оплаты, чтобы продолжить работу.
+- Всегда проверяй данные клиента перед выставлением счёта или внесением изменений.
+- Всегда проверяй данные клиента перед отправкой ему письма.
 EOT;
 
     public function __construct(
@@ -182,13 +183,13 @@ EOT;
         $output->writeln('Simple schema-guided reasoning business assistant demo');
         $output->writeln(
             [
-                '🛠️ Available virtual tools for the assistant:',
-                '  - send_email: store email in database',
-                '  - create_rule: store business rule in database',
-                '  - get_customer_data: fetch customer data from database',
-                '  - issue_invoice: store invoice in database',
-                '  - void_invoice: create void invoice',
-                '  - report_completion: finish task and report completion',
+                '🛠️ Доступные виртуальные инструменты для ассистента:',
+                '  - send_email: отправить почту',
+                '  - create_rule: сохранить факт в карточке клиента в CRM',
+                '  - get_customer_data: получить данные из CRM',
+                '  - issue_invoice: выставить счет',
+                '  - void_invoice: выставить пустой счет',
+                '  - report_completion: завершить задачу и написать кратко итоги',
             ]
         );
         $output->writeln(sprintf(PHP_EOL . '📝 System prompt' . PHP_EOL . '%s' . PHP_EOL, $this->systemPrompt));
