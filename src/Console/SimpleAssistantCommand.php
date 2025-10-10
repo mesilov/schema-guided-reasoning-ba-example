@@ -145,7 +145,7 @@ class SimpleAssistantCommand extends Command
         # email address for invoices - finance@x.com
         "elon@x.com wants 2x of what sama@openai.com got. Send invoice",
 
-        "Add rule for skynet@y.com - politely reject all requests to buy SKU-3",
+        "Add rule for skynet@y.com - politely reject all requests to buy SKU-3 and send email with apology",
         "elon@x.com and skynet@y.com wrote emails asking to buy 'Building AGI - online exercises', handle that",
     ];
     private string $systemPrompt = <<<EOT
@@ -231,7 +231,9 @@ EOT;
 
                 // Completion report
                 if (is_array($json['function']) && ($json['function']['tool'] ?? null) === 'report_completion') {
-                    $output->writeln("      ✔ completed (code={$json['function']['code']})" . PHP_EOL);
+                    if (array_key_exists('code', $json['function'])) {
+                        $output->writeln("      ✔ completed (code={$json['function']['code']})" . PHP_EOL);
+                    }
                     $output->writeln('      ✅ Summary for steps:');
                     foreach (($json['function']['completed_steps_laconic'] ?? []) as $s) {
                         $output->writeln('      - ' . $s);
