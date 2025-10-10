@@ -193,7 +193,7 @@ EOT;
             ]
         );
         $output->writeln(sprintf(PHP_EOL . '📝 System prompt' . PHP_EOL . '%s' . PHP_EOL, $this->systemPrompt));
-        $output->writeln('🧠 assistant internal state');
+        $output->writeln('💾 assistant internal state');
         $this->printDatabase($output);
         $output->writeln(PHP_EOL . '✅ Daily tasks and business facts');
         foreach ($this->tasks as $cnt => $task) {
@@ -205,7 +205,7 @@ EOT;
             $products[] = sprintf('%s - %s - $%s', $key, $value['name'], $value['price']);
         }
         foreach ($this->tasks as $cnt => $task) {
-            $output->writeln(sprintf(PHP_EOL . 'Start process task #%d' . PHP_EOL . '🔲 %s', $cnt, $task));
+            $output->writeln(sprintf(PHP_EOL . 'Start process task #%d' . PHP_EOL . '⭕️ %s' . PHP_EOL, $cnt, $task));
             $log = [
                 [
                     'role' => 'system',
@@ -215,8 +215,8 @@ EOT;
             ];
             // cap the number of reasoning cycles per task
             for ($i = 0; $i < self::REASONING_CYCLE_LIMIT; $i++) {
-                $output->writeln(sprintf('⏳ planning reasoning step # %s...', $i));
-                $this->logger->debug('llm.request', ['log' => $log]);
+                $output->writeln(sprintf('🧠 planning reasoning step_%s...', $i));
+                $this->logger->debug('llm.request', ['step' => $i, 'log' => $log]);
                 $resp = $this->client->chat()->create([
                     'model' => 'gpt-4o',
                     'temperature' => 0,
@@ -227,24 +227,23 @@ EOT;
                     ]
                 ]);
                 $json = json_decode($resp->choices[0]->message->content ?? '', true, 512, JSON_THROW_ON_ERROR);
-                $this->logger->debug('llm.response', ['json' => $json]);
+                $this->logger->debug('llm.response', ['step' => $i, 'json' => $json]);
 
                 //   var_dump($json);
 
                 // Completion report
                 if (is_array($json['function']) && ($json['function']['tool'] ?? null) === 'report_completion') {
-                    $output->writeln("✔ completed (code={$json['function']['code']})" . PHP_EOL);
-                    $output->writeln('✅ Summary for steps:');
+                    $output->writeln("      ✔ completed (code={$json['function']['code']})" . PHP_EOL);
+                    $output->writeln('      ✅ Summary for steps:');
                     foreach (($json['function']['completed_steps_laconic'] ?? []) as $s) {
-                        $output->writeln('  - ' . $s);
+                        $output->writeln('      - ' . $s);
                     }
                     break; // finish the current task
                 }
 
                 // Show next step + tool
                 $planLine = $json['plan_remaining_steps_brief'][0] ?? '(no-step)';
-                $output->writeln('      step → ' . $planLine);
-                $output->writeln('      tool → ' . ($json['function']['tool'] ?? 'unknown'));
+                $output->writeln(sprintf('      🎯 next action: [ %s ] %s', ($json['function']['tool'] ?? 'unknown tool'), $planLine));
 
                 // call tool
                 $result = $this->processCommand($json['function'] ?? []);
@@ -257,9 +256,9 @@ EOT;
                     'role' => 'user',
                     'content' => json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)
                 ];
-                $output->writeln(PHP_EOL . '🧠 assistant internal state');
+                $output->writeln(PHP_EOL . '💾 assistant internal state');
                 $this->printDatabase($output);
-                $output->writeln(sprintf('reasoning step # %s finished!', $i) . PHP_EOL);
+                $output->writeln(sprintf('reasoning step_%s finished!', $i) . PHP_EOL);
             }
 
             $output->writeln('---------------------------------------');
