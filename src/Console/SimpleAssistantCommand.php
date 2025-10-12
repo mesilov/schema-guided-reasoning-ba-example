@@ -146,7 +146,7 @@ class SimpleAssistantCommand extends Command
         "elon@x.com хочет купить все продкуты которые покупал sama@openai.com но в два раза больше, выставь счет",
 
         "для писем от skynet@y.com - вежливо отклоняй все запросы на покупку товара SKU-3 и отправляй письмо с извинениями",
-        "elon@x.com and skynet@y.com wrote emails asking to buy 'Building AGI - online exercises', handle that",
+        "elon@x.com and skynet@y.com написали, что хотят купить продукт 'Building AGI - online exercises', обработай их",
     ];
     private string $systemPrompt = <<<EOT
 Ты — бизнес-ассистент, который помогает с взаимодействием с клиентами.
